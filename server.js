@@ -1,6 +1,7 @@
 const Hapi = require('@hapi/hapi');
 const connectDB = require('./config/db');
 require('dotenv').config();
+const usersRoutes = require('./routes/usersRoutes');
 
 //Initialize the server
 const init = async () => {
@@ -12,6 +13,9 @@ const init = async () => {
     // Connect to MongoDB
     await connectDB();
 
+    // Register routes
+    usersRoutes(server);
+    
     server.route({
         method: 'GET',
         path: '/',
