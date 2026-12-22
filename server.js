@@ -2,6 +2,8 @@ const Hapi = require('@hapi/hapi');
 const connectDB = require('./config/db');
 require('dotenv').config();
 const usersRoutes = require('./routes/usersRoutes');
+const configureJWT = require('./auth/jwt');
+const authRoutes = require('./routes/authRoutes');
 
 //Initialize the server
 const init = async () => {
@@ -12,9 +14,13 @@ const init = async () => {
 
     // Connect to MongoDB
     await connectDB();
+    
+    // Configure JWT
+    await configureJWT(server);
 
     // Register routes
     usersRoutes(server);
+    authRoutes(server);
     
     server.route({
         method: 'GET',
