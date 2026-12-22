@@ -27,6 +27,7 @@ module.exports = async (server) => {
                 credentials: {
                     id: user._id.toString(),
                     role: user.role,
+                    scope: [user.role],
                 },
             };
         },

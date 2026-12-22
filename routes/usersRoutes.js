@@ -3,46 +3,65 @@ const usersValidation = require('../validators/usersValidator');
 
 module.exports = (server) => {
     server.route([
-    {
-        method: 'POST', 
-        path: '/users',
-        handler: usersController.createUser,
-        options: {
-            validate: {
-                payload: usersValidation.createUserSchema
+        {
+            method: 'POST',
+            path: '/users',
+            handler: usersController.createUser,
+            options: {
+                auth: {
+                    scope: ['manager'],
+                },
+                validate: {
+                    payload: usersValidation.createUserSchema
+                },
+            },
+        },
+        {
+            method: 'GET',
+            path: '/users',
+            handler: usersController.getAllUsers,
+            options: {
+                auth: {
+                    scope: ['manager'],
+                },
+            },
+        },
+        {
+            method: 'GET',
+            path: '/users/{id}',
+            handler: usersController.getUserById,
+            options: {
+                auth: {
+                    scope: ['manager'],
+                },
+            },
+        },
+        {
+            method: 'PATCH',
+            path: '/users/{id}',
+            handler: usersController.updateUserById,
+            options: {
+                auth: {
+                    scope: ['manager'],
+                },
+                validate: {
+                    payload: usersValidation.updateUserSchema
+                }
             }
-        }
-    },
-    {
-        method: 'GET',
-        path: '/users',
-        handler: usersController.getAllUsers
-    },
-    {
-        method: 'GET',
-        path: '/users/{id}',
-        handler: usersController.getUserById
-    },
-    {
-        method: 'PATCH',
-        path: '/users/{id}',
-        handler: usersController.updateUserById,
-        options: {
-            validate: {
-                payload: usersValidation.updateUserSchema
+        },
+        {
+            method: 'PATCH',
+            path: '/users/{id}/status',
+            handler: usersController.updateUserStatusById,
+            options: {
+                auth: {
+                    scope: ['manager'],
+                },
+                validate: {
+                    payload: usersValidation.updateUserStatusSchema
+                }
             }
-        }
-    },
-    {
-        method: 'PATCH',
-        path: '/users/{id}/status',
-        handler: usersController.updateUserStatusById,
-        options: {
-            validate: {
-                payload: usersValidation.updateUserStatusSchema
-            }
-        }
-    },
+        },
 
-  ]);
+    ]);
 };
