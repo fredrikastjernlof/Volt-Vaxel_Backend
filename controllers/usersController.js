@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const User = require('../models/usersModel');
-const { hashPassword } = require('../utils/passwordUtils');
+const { hashPassword, comparePassword } = require('../utils/passwordUtils');
 
 // Function to create a new user
 exports.createUser = async (request, h) => {
@@ -133,3 +133,33 @@ exports.updateUserStatusById = async (request, h) => {
     }
 };
 
+// Change own password
+exports.changePassword = async (request, h) => {
+    try {
+        const { currentPassword, newPassword } = request.payload;
+        const userId = request.auth.credentials.id;
+
+        // Find authenticated user
+        const user = await User.findById(userId).select('+passwordHash');
+        if (!user || !user.isActive) {
+            return h.response({ message: 'Unauthorized' }).code(401);
+        }
+
+        // Verify current password
+        const isPasswordValid = await comparePassword(currentPassword, user.passwordHash);
+
+        if (!isPasswordValid) {
+            return h.response({ message: 'Incorrect current password' }).code(400);
+        }
+
+        // Hash the new password
+        user.passwordHash = await hashPassword(newPassword);
+        await user.save();
+
+        return h.response({ message: 'Password changed successfully' }).code(200);
+
+    } catch (error) {
+        console.error(error);
+        return h.response({ message: 'Internal Server Error' }).code(500);
+    }
+};

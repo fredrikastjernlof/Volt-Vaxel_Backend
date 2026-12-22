@@ -46,8 +46,8 @@ module.exports = (server) => {
                 },
                 validate: {
                     payload: usersValidation.updateUserSchema
-                }
-            }
+                },
+            },
         },
         {
             method: 'PATCH',
@@ -61,6 +61,16 @@ module.exports = (server) => {
                     payload: usersValidation.updateUserStatusSchema
                 }
             }
+        },
+        {
+            method: 'PATCH',
+            path: '/users/me/password',
+            handler: usersController.changePassword,
+            options: {
+                validate: {
+                    payload: usersValidation.changePasswordSchema
+                },
+            },
         },
 
     ]);
