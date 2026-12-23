@@ -25,6 +25,7 @@ exports.login = async (request, h) => {
         const token = Jwt.token.generate(
             {
                 id: user._id.toString(),
+                tokenVersion: user.tokenVersion ?? 0,
             },
             {
                 key: process.env.JWT_SECRET,

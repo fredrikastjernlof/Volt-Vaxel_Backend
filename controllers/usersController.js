@@ -105,7 +105,10 @@ exports.updateUserById = async (request, h) => {
 
         if (name) updateData.name = name;
         if (email) updateData.email = email;
-        if (password) updateData.passwordHash = await hashPassword(password);
+        if (password) {
+            updateData.passwordHash = await hashPassword(password);
+            updateData.$inc = { tokenVersion: 1 };
+        }
         if (role) updateData.role = role;
 
         const updatedUser = await User.findByIdAndUpdate(
@@ -207,8 +210,9 @@ exports.changePassword = async (request, h) => {
             return h.response({ message: 'Incorrect current password' }).code(400);
         }
 
-        // Hash the new password
+        // Hash new password and invalidate existing tokens
         user.passwordHash = await hashPassword(newPassword);
+        user.tokenVersion = (user.tokenVersion ?? 0) + 1;
         await user.save();
 
         return h.response({ message: 'Password changed successfully' }).code(200);

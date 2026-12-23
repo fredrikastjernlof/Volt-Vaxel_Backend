@@ -22,6 +22,11 @@ module.exports = async (server) => {
                 return { isValid: false };
             }
 
+            // Reject tokens with an outdated version
+            if (artifacts.decoded.payload.tokenVersion !== (user.tokenVersion ?? 0)) {
+                return { isValid: false };
+            }
+
             return {
                 isValid: true,
                 credentials: {
