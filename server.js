@@ -1,9 +1,11 @@
 const Hapi = require('@hapi/hapi');
 const connectDB = require('./config/db');
 require('dotenv').config();
-const usersRoutes = require('./routes/usersRoutes');
 const configureJWT = require('./auth/jwt');
+
+const usersRoutes = require('./routes/usersRoutes');
 const authRoutes = require('./routes/authRoutes');
+const productsRoutes = require('./routes/productsRoutes');
 
 //Initialize the server
 const init = async () => {
@@ -21,7 +23,8 @@ const init = async () => {
     // Register routes
     usersRoutes(server);
     authRoutes(server);
-    
+    productsRoutes(server);
+
     server.route({
         method: 'GET',
         path: '/',
