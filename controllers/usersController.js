@@ -72,6 +72,35 @@ exports.getUserById = async (request, h) => {
 exports.updateUserById = async (request, h) => {
     try {
         const { name, email, password, role } = request.payload;
+
+        // Find user before updating
+        const user = await User.findById(request.params.id);
+
+        if (!user) {
+            return h.response({ message: 'User not found' }).code(404);
+        }
+
+        // Prevent managers from changing their own role
+        if (user._id.toString() === request.auth.credentials.id && role && role !== user.role) {
+            return h.response({
+                message: 'Cannot change your own role'
+            }).code(403);
+        }
+
+        // Prevent role change of the last active manager
+        if (user.role === 'manager' && user.isActive && role && role !== 'manager') {
+            const activeManagers = await User.countDocuments({
+                role: 'manager',
+                isActive: true,
+            });
+
+            if (activeManagers <= 1) {
+                return h.response({
+                    message: 'Cannot change the role of the last active manager'
+                }).code(409);
+            }
+        }
+
         const updateData = {};
 
         if (name) updateData.name = name;
@@ -109,6 +138,32 @@ exports.updateUserById = async (request, h) => {
 exports.updateUserStatusById = async (request, h) => {
     try {
         const { isActive } = request.payload;
+
+        // Prevent managers from deactivating themselves
+        if (!isActive && request.params.id === request.auth.credentials.id) {
+            return h.response({ message: 'Managers cannot deactivate themselves' }).code(403);
+        }
+
+        // Find user before updating status
+        const user = await User.findById(request.params.id);
+
+        if (!user) {
+            return h.response({ message: 'User not found' }).code(404);
+        }
+
+        // Prevent deactivation of the last active manager
+        if (user.role === 'manager' && user.isActive && !isActive) {
+            const activeManagers = await User.countDocuments({
+                role: 'manager',
+                isActive: true,
+            });
+
+            if (activeManagers <= 1) {
+                return h.response({
+                    message: 'Cannot deactivate the last active manager'
+                }).code(409);
+            }
+        }
 
         const updatedUser = await User.findByIdAndUpdate(
             request.params.id,
