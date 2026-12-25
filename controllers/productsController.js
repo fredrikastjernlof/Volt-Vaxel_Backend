@@ -1,31 +1,41 @@
 const Product = require('../models/productsModel');
+const { categoryPrefixes } = require('../config/productsConstants');
 
 // Create a new product
 exports.createProduct = async (request, h) => {
     try {
-        const existingProduct = await Product.findOne({
-            articleNumber: request.payload.articleNumber,
+        const prefix = categoryPrefixes[request.payload.category];
+
+        // Find existing article numbers with the same prefix
+        const products = await Product.find({
+            articleNumber: { $regex: `^${prefix}-\\d+$` }
+        }).select('articleNumber');
+
+        // Find the highest existing sequence number
+        const highestNumber = products.reduce((highest, product) => {
+            const number = Number(product.articleNumber.split('-')[1]);
+            return Math.max(highest, number);
+        }, 1000);
+
+        // Generate the next article number
+        const articleNumber = `${prefix}-${highestNumber + 1}`;
+
+        const product = await Product.create({
+            ...request.payload,
+            articleNumber,
         });
-
-        if (existingProduct) {
-            return h.response({
-                message: 'Article number already exists',
-            }).code(409);
-        }
-
-        const product = await Product.create(request.payload);
 
         return h.response(product).code(201);
 
     } catch (error) {
         if (error.code === 11000) {
             return h.response({
-                message: 'Article number already exists',
+                message: 'Article number already exists'
             }).code(409);
         }
 
         return h.response({
-            message: 'Failed to create product',
+            message: 'Failed to create product'
         }).code(500);
     }
 };

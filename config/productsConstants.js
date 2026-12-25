@@ -9,6 +9,17 @@ const categories = [
     'other',
 ];
 
+// Article number prefixes based on product category
+const categoryPrefixes = {
+    electrical: 'EL',
+    mechanical: 'ME',
+    pneumatic: 'PN',
+    fasteners: 'FA',
+    chemicals: 'CH',
+    consumables: 'CO',
+    other: 'OT',
+};
+
 // Storage locations
 const locations = [
     'A-01', 'A-02', 'A-03', 'A-04', 'A-05',
@@ -36,4 +47,5 @@ module.exports = {
     categories,
     locations,
     withdrawalClasses,
+    categoryPrefixes,
 };

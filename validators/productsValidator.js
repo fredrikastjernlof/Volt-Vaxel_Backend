@@ -3,7 +3,6 @@ const { categories, locations, withdrawalClasses } = require('../config/products
 
 // Create product validation schema
 const createProductSchema = Joi.object({
-    articleNumber: Joi.string().trim().required(),
     name: Joi.string().trim().required(),
     description: Joi.string().trim().optional(),
     imageUrl: Joi.string().trim().optional(),
@@ -16,7 +15,6 @@ const createProductSchema = Joi.object({
 
 // Update product validation schema
 const updateProductSchema = Joi.object({
-    articleNumber: Joi.string().trim().optional(),
     name: Joi.string().trim().optional(),
     description: Joi.string().trim().optional(),
     imageUrl: Joi.string().trim().optional(),
@@ -26,7 +24,6 @@ const updateProductSchema = Joi.object({
     withdrawalClass: Joi.string().trim().valid(...withdrawalClasses).optional(),
     unitPrice: Joi.number().precision(2).min(0).optional(),
 }).or(
-    'articleNumber',
     'name',
     'description',
     'imageUrl',

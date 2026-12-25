@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="raRfO2KuFoqvZ42U-Uns" name="Page-1">
-        <mxGraphModel dx="3713" dy="2582" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="light-dark(#FFFFFF,#121212)" math="0" shadow="0">
+        <mxGraphModel dx="661" dy="1593" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="light-dark(#FFFFFF,#121212)" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -975,7 +975,7 @@
                         <mxRectangle height="30" width="30" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="8Snx6jqU3zHlSEyjarRN-260" parent="8Snx6jqU3zHlSEyjarRN-258" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="category : String" vertex="1">
+                <mxCell id="8Snx6jqU3zHlSEyjarRN-260" parent="8Snx6jqU3zHlSEyjarRN-258" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="category : String&amp;nbsp; (enum)" vertex="1">
                     <mxGeometry height="30" width="180" x="30" as="geometry">
                         <mxRectangle height="30" width="180" as="alternateBounds"/>
                     </mxGeometry>
