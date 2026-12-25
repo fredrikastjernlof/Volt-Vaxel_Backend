@@ -123,4 +123,23 @@ exports.updateProtocolTemplateStatusById = async (request, h) => {
             message: 'Failed to update protocol template status',
         }).code(500);
     }
-};  
+};
+
+// Delete protocol template by ID
+exports.deleteProtocolTemplateById = async (request, h) => {
+    try {
+        const deletedTemplate = await protocolTemplate.findByIdAndDelete(request.params.id);
+
+        if (!deletedTemplate) {
+            return h.response({ message: 'Protocol template not found' }).code(404);
+        }
+
+        return h.response().code(204);
+    } catch (error) {
+        if (error.name === 'CastError') {
+            return h.response({ message: 'Invalid protocol template ID' }).code(400);
+        }
+
+        return h.response({ message: 'Failed to delete protocol template' }).code(500);
+    }
+};

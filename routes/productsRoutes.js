@@ -62,5 +62,15 @@ module.exports = (server) => {
                 },
             },
         },
+        {
+            method: 'DELETE',
+            path: '/products/{id}',
+            handler: productsController.deleteProductById,
+            options: {
+                auth: {
+                    scope: ['warehouse'],
+                },
+            },
+        },
     ]);
 };

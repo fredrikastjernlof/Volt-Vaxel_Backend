@@ -63,5 +63,15 @@ module.exports = (server) => {
                 },
             },
         },
+        {
+            method: 'DELETE',
+            path: '/protocol-templates/{id}',
+            handler: protocolTemplatesController.deleteProtocolTemplateById,
+            options: {
+                auth: {
+                    scope: ['manager', 'planner'],
+                },
+            },
+        },
     ]);
 };

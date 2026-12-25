@@ -150,3 +150,33 @@ exports.updateProductStatusById = async (request, h) => {
         }).code(500);
     }
 };
+
+// Delete product by ID
+exports.deleteProductById = async (request, h) => {
+    try {
+        const deletedProduct = await Product.findOneAndDelete({
+            _id: request.params.id,
+            quantity: 0,
+        });
+
+        if (!deletedProduct) {
+            const product = await Product.findById(request.params.id);
+
+            if (!product) {
+                return h.response({ message: 'Product not found' }).code(404);
+            }
+
+            return h.response({
+                message: 'Cannot delete a product with stock remaining'
+            }).code(409);
+        }
+
+        return h.response().code(204);
+    } catch (error) {
+        if (error.name === 'CastError') {
+            return h.response({ message: 'Invalid product ID' }).code(400);
+        }
+
+        return h.response({ message: 'Failed to delete product' }).code(500);
+    }
+};
