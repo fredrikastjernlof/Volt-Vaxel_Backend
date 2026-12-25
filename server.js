@@ -6,6 +6,7 @@ const configureJWT = require('./auth/jwt');
 const usersRoutes = require('./routes/usersRoutes');
 const authRoutes = require('./routes/authRoutes');
 const productsRoutes = require('./routes/productsRoutes');
+const protocolTemplatesRoutes = require('./routes/protocolTemplatesRoutes');
 
 //Initialize the server
 const init = async () => {
@@ -24,7 +25,8 @@ const init = async () => {
     usersRoutes(server);
     authRoutes(server);
     productsRoutes(server);
-
+    protocolTemplatesRoutes(server);
+    
     server.route({
         method: 'GET',
         path: '/',

@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="raRfO2KuFoqvZ42U-Uns" name="Page-1">
-        <mxGraphModel dx="661" dy="1593" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="light-dark(#FFFFFF,#121212)" math="0" shadow="0">
+        <mxGraphModel dx="658" dy="1593" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="light-dark(#FFFFFF,#121212)" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -392,7 +392,7 @@
                         <mxRectangle height="30" width="30" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="8Snx6jqU3zHlSEyjarRN-93" parent="8Snx6jqU3zHlSEyjarRN-91" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="component : String" vertex="1">
+                <mxCell id="8Snx6jqU3zHlSEyjarRN-93" parent="8Snx6jqU3zHlSEyjarRN-91" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="component : String (enum)" vertex="1">
                     <mxGeometry height="30" width="170" x="30" as="geometry">
                         <mxRectangle height="30" width="170" as="alternateBounds"/>
                     </mxGeometry>
@@ -565,10 +565,10 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-138" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;" value="protocolTemplates" vertex="1">
-                    <mxGeometry height="270" width="180" x="860" y="-520" as="geometry"/>
+                    <mxGeometry height="270" width="200" x="860" y="-520" as="geometry"/>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-139" parent="8Snx6jqU3zHlSEyjarRN-138" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=1;" value="" vertex="1">
-                    <mxGeometry height="30" width="180" y="30" as="geometry"/>
+                    <mxGeometry height="30" width="200" y="30" as="geometry"/>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-140" parent="8Snx6jqU3zHlSEyjarRN-139" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=1;overflow=hidden;whiteSpace=wrap;html=1;" value="PK" vertex="1">
                     <mxGeometry height="30" width="30" as="geometry">
@@ -576,12 +576,12 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-141" parent="8Snx6jqU3zHlSEyjarRN-139" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontStyle=5;overflow=hidden;whiteSpace=wrap;html=1;" value="_id : ObjectId" vertex="1">
-                    <mxGeometry height="30" width="150" x="30" as="geometry">
-                        <mxRectangle height="30" width="150" as="alternateBounds"/>
+                    <mxGeometry height="30" width="170" x="30" as="geometry">
+                        <mxRectangle height="30" width="170" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-142" parent="8Snx6jqU3zHlSEyjarRN-138" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="180" y="60" as="geometry"/>
+                    <mxGeometry height="30" width="200" y="60" as="geometry"/>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-143" parent="8Snx6jqU3zHlSEyjarRN-142" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;html=1;" value="" vertex="1">
                     <mxGeometry height="30" width="30" as="geometry">
@@ -589,12 +589,12 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-144" parent="8Snx6jqU3zHlSEyjarRN-142" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="name : String" vertex="1">
-                    <mxGeometry height="30" width="150" x="30" as="geometry">
-                        <mxRectangle height="30" width="150" as="alternateBounds"/>
+                    <mxGeometry height="30" width="170" x="30" as="geometry">
+                        <mxRectangle height="30" width="170" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-145" parent="8Snx6jqU3zHlSEyjarRN-138" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="180" y="90" as="geometry"/>
+                    <mxGeometry height="30" width="200" y="90" as="geometry"/>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-146" parent="8Snx6jqU3zHlSEyjarRN-145" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;html=1;" value="" vertex="1">
                     <mxGeometry height="30" width="30" as="geometry">
@@ -602,12 +602,12 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-147" parent="8Snx6jqU3zHlSEyjarRN-145" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="description : String" vertex="1">
-                    <mxGeometry height="30" width="150" x="30" as="geometry">
-                        <mxRectangle height="30" width="150" as="alternateBounds"/>
+                    <mxGeometry height="30" width="170" x="30" as="geometry">
+                        <mxRectangle height="30" width="170" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-148" parent="8Snx6jqU3zHlSEyjarRN-138" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="180" y="120" as="geometry"/>
+                    <mxGeometry height="30" width="200" y="120" as="geometry"/>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-149" parent="8Snx6jqU3zHlSEyjarRN-148" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;html=1;" value="" vertex="1">
                     <mxGeometry height="30" width="30" as="geometry">
@@ -615,12 +615,12 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-150" parent="8Snx6jqU3zHlSEyjarRN-148" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="component : String" vertex="1">
-                    <mxGeometry height="30" width="150" x="30" as="geometry">
-                        <mxRectangle height="30" width="150" as="alternateBounds"/>
+                    <mxGeometry height="30" width="170" x="30" as="geometry">
+                        <mxRectangle height="30" width="170" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-193" parent="8Snx6jqU3zHlSEyjarRN-138" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="180" y="150" as="geometry"/>
+                    <mxGeometry height="30" width="200" y="150" as="geometry"/>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-194" parent="8Snx6jqU3zHlSEyjarRN-193" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;html=1;" value="" vertex="1">
                     <mxGeometry height="30" width="30" as="geometry">
@@ -628,12 +628,12 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-195" parent="8Snx6jqU3zHlSEyjarRN-193" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="steps : Array" vertex="1">
-                    <mxGeometry height="30" width="150" x="30" as="geometry">
-                        <mxRectangle height="30" width="150" as="alternateBounds"/>
+                    <mxGeometry height="30" width="170" x="30" as="geometry">
+                        <mxRectangle height="30" width="170" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-196" parent="8Snx6jqU3zHlSEyjarRN-138" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="180" y="180" as="geometry"/>
+                    <mxGeometry height="30" width="200" y="180" as="geometry"/>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-197" parent="8Snx6jqU3zHlSEyjarRN-196" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;html=1;" value="" vertex="1">
                     <mxGeometry height="30" width="30" as="geometry">
@@ -641,12 +641,12 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-198" parent="8Snx6jqU3zHlSEyjarRN-196" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="isActive : Boolean" vertex="1">
-                    <mxGeometry height="30" width="150" x="30" as="geometry">
-                        <mxRectangle height="30" width="150" as="alternateBounds"/>
+                    <mxGeometry height="30" width="170" x="30" as="geometry">
+                        <mxRectangle height="30" width="170" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-199" parent="8Snx6jqU3zHlSEyjarRN-138" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="180" y="210" as="geometry"/>
+                    <mxGeometry height="30" width="200" y="210" as="geometry"/>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-200" parent="8Snx6jqU3zHlSEyjarRN-199" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;html=1;" value="" vertex="1">
                     <mxGeometry height="30" width="30" as="geometry">
@@ -654,12 +654,12 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-201" parent="8Snx6jqU3zHlSEyjarRN-199" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="createdAt : Date" vertex="1">
-                    <mxGeometry height="30" width="150" x="30" as="geometry">
-                        <mxRectangle height="30" width="150" as="alternateBounds"/>
+                    <mxGeometry height="30" width="170" x="30" as="geometry">
+                        <mxRectangle height="30" width="170" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-202" parent="8Snx6jqU3zHlSEyjarRN-138" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="180" y="240" as="geometry"/>
+                    <mxGeometry height="30" width="200" y="240" as="geometry"/>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-203" parent="8Snx6jqU3zHlSEyjarRN-202" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;html=1;" value="" vertex="1">
                     <mxGeometry height="30" width="30" as="geometry">
@@ -667,8 +667,8 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-204" parent="8Snx6jqU3zHlSEyjarRN-202" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="udatedAt : Date" vertex="1">
-                    <mxGeometry height="30" width="150" x="30" as="geometry">
-                        <mxRectangle height="30" width="150" as="alternateBounds"/>
+                    <mxGeometry height="30" width="170" x="30" as="geometry">
+                        <mxRectangle height="30" width="170" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="8Snx6jqU3zHlSEyjarRN-151" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;html=1;" value="materialRequests" vertex="1">
@@ -988,7 +988,7 @@
                         <mxRectangle height="30" width="30" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="8Snx6jqU3zHlSEyjarRN-234" parent="8Snx6jqU3zHlSEyjarRN-232" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="location : String" vertex="1">
+                <mxCell id="8Snx6jqU3zHlSEyjarRN-234" parent="8Snx6jqU3zHlSEyjarRN-232" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;html=1;" value="location : String (enum)" vertex="1">
                     <mxGeometry height="30" width="180" x="30" as="geometry">
                         <mxRectangle height="30" width="180" as="alternateBounds"/>
                     </mxGeometry>
