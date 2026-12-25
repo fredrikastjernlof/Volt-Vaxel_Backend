@@ -29,6 +29,10 @@ const userSchema = new mongoose.Schema({
         type: Boolean,
         default: true,
     },
+    deletedAt: {
+        type: Date,
+        default: null,
+    },
     tokenVersion: {
         type: Number,
         default: 0,

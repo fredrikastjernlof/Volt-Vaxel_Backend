@@ -72,6 +72,15 @@ module.exports = (server) => {
                 },
             },
         },
-
+        {
+            method: 'DELETE',
+            path: '/users/{id}',
+            handler: usersController.deleteUserById,
+            options: {
+                auth: {
+                    scope: ['manager'],
+                },
+            },
+        },
     ]);
 };

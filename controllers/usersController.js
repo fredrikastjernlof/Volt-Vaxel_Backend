@@ -154,6 +154,13 @@ exports.updateUserStatusById = async (request, h) => {
             return h.response({ message: 'User not found' }).code(404);
         }
 
+        // Prevent status changes for deleted users
+        if (user.deletedAt) {
+            return h.response({
+                message: 'Cannot change status of a deleted user'
+            }).code(409);
+        }
+
         // Prevent deactivation of the last active manager
         if (user.role === 'manager' && user.isActive && !isActive) {
             const activeManagers = await User.countDocuments({
@@ -168,8 +175,8 @@ exports.updateUserStatusById = async (request, h) => {
             }
         }
 
-        const updatedUser = await User.findByIdAndUpdate(
-            request.params.id,
+        const updatedUser = await User.findOneAndUpdate(
+            { _id: request.params.id, deletedAt: null }, // Ensure the user is not deleted
             { isActive },
             { returnDocument: 'after', runValidators: true }
         ).select('-passwordHash');
@@ -218,6 +225,54 @@ exports.changePassword = async (request, h) => {
         return h.response({ message: 'Password changed successfully' }).code(200);
 
     } catch (error) {
+        console.error(error);
+        return h.response({ message: 'Internal Server Error' }).code(500);
+    }
+};
+
+// Soft delete user by ID
+exports.deleteUserById = async (request, h) => {
+    try {
+        // Prevent managers from deleting themselves
+        if (request.params.id === request.auth.credentials.id) {
+            return h.response({
+                message: 'Managers cannot delete themselves'
+            }).code(403);
+        }
+
+        const user = await User.findById(request.params.id);
+
+        if (!user || user.deletedAt) {
+            return h.response({ message: 'User not found' }).code(404);
+        }
+
+        // Prevent deletion of the last active manager
+        if (user.role === 'manager' && user.isActive) {
+            const activeManagers = await User.countDocuments({
+                role: 'manager',
+                isActive: true,
+            });
+
+            if (activeManagers <= 1) {
+                return h.response({
+                    message: 'Cannot delete the last active manager'
+                }).code(409);
+            }
+        }
+
+        // Soft delete the user and invalidate existing tokens
+        user.isActive = false;
+        user.deletedAt = new Date();
+        user.tokenVersion += 1;
+
+        await user.save();
+
+        return h.response().code(204);
+    } catch (error) {
+        if (error instanceof mongoose.Error.CastError) {
+            return h.response({ message: 'Invalid user ID' }).code(400);
+        }
+
         console.error(error);
         return h.response({ message: 'Internal Server Error' }).code(500);
     }
