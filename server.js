@@ -8,6 +8,7 @@ const authRoutes = require('./routes/authRoutes');
 const productsRoutes = require('./routes/productsRoutes');
 const protocolTemplatesRoutes = require('./routes/protocolTemplatesRoutes');
 const faultReportsRoutes = require('./routes/faultReportsRoutes');
+const workOrdersRoutes = require('./routes/workOrdersRoutes');
 
 //Initialize the server
 const init = async () => {
@@ -28,7 +29,8 @@ const init = async () => {
     productsRoutes(server);
     protocolTemplatesRoutes(server);
     faultReportsRoutes(server);
-    
+    workOrdersRoutes(server);
+
     server.route({
         method: 'GET',
         path: '/',
