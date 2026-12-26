@@ -2,6 +2,7 @@ const Hapi = require('@hapi/hapi');
 const connectDB = require('./config/db');
 require('dotenv').config();
 const configureJWT = require('./auth/jwt');
+const Inert = require('@hapi/inert');
 
 const usersRoutes = require('./routes/usersRoutes');
 const authRoutes = require('./routes/authRoutes');
@@ -21,9 +22,12 @@ const init = async () => {
 
     // Connect to MongoDB
     await connectDB();
-    
+
     // Configure JWT
     await configureJWT(server);
+
+    // Register static file support
+    await server.register(Inert);
 
     // Register routes
     usersRoutes(server);
@@ -34,7 +38,7 @@ const init = async () => {
     workOrdersRoutes(server);
     materialRequestsRoutes(server);
     stockMovementsRoutes(server);
-    
+
     server.route({
         method: 'GET',
         path: '/',

@@ -2,6 +2,10 @@ const Product = require('../models/productsModel');
 const { categoryPrefixes } = require('../config/productsConstants');
 const StockMovement = require('../models/stockMovementsModel');
 const MaterialRequest = require('../models/materialRequestsModel');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { randomUUID } = require('node:crypto');
+const sharp = require('sharp');
 
 // Create a new product
 exports.createProduct = async (request, h) => {
@@ -195,6 +199,8 @@ exports.deleteProductById = async (request, h) => {
             }).code(409);
         }
 
+        await removeImageFile(deletedProduct.imageUrl);
+
         return h.response().code(204);
     } catch (error) {
         if (error.name === 'CastError') {
@@ -207,6 +213,129 @@ exports.deleteProductById = async (request, h) => {
 
         return h.response({
             message: 'Failed to delete product'
+        }).code(500);
+    }
+};
+
+// Upload a product image
+exports.uploadProductImage = async (request, h) => {
+    try {
+        const product = await Product.findById(request.params.id);
+
+        if (!product) {
+            return h.response({ message: 'Product not found' }).code(404);
+        }
+
+        const image = request.payload?.image;
+
+        if (!Buffer.isBuffer(image)) {
+            return h.response({ message: 'Image is required' }).code(400);
+        }
+
+        const isJpeg = image.subarray(0, 3).equals(
+            Buffer.from([0xff, 0xd8, 0xff])
+        );
+
+        const isPng = image.subarray(0, 8).equals(
+            Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])
+        );
+
+        const isWebp = image.length >= 12 &&
+            image.toString('ascii', 0, 4) === 'RIFF' &&
+            image.toString('ascii', 8, 12) === 'WEBP';
+
+        if (!isJpeg && !isPng && !isWebp) {
+            return h.response({
+                message: 'Only JPEG, PNG and WebP images are allowed',
+            }).code(400);
+        }
+
+        const filename = `${randomUUID()}.webp`;
+        const filePath = path.join(
+            __dirname, '../uploads/articles', filename
+        );
+
+        // Resize and optimize the product image
+        await sharp(image)
+            .rotate()
+            .resize({
+                width: 800,
+                height: 800,
+                fit: 'inside',
+                withoutEnlargement: true,
+            })
+            .webp({ quality: 80 })
+            .toFile(filePath);
+
+        const previousImageUrl = product.imageUrl;
+
+        try {
+            product.imageUrl = `/uploads/articles/${filename}`;
+            await product.save();
+        } catch (error) {
+            await fs.unlink(filePath);
+            throw error;
+        }
+
+        await removeImageFile(previousImageUrl);
+
+        return h.response(product).code(200);
+
+    } catch (error) {
+        if (error.name === 'CastError') {
+            return h.response({ message: 'Invalid product ID' }).code(400);
+        }
+
+        return h.response({ message: 'Failed to upload image' }).code(500);
+    }
+};
+
+// Remove a locally stored product image
+const removeImageFile = async (imageUrl) => {
+    if (!imageUrl || !/^\/uploads\/articles\/[a-f0-9-]{36}\.(jpg|png|webp)$/.test(imageUrl)) {
+        return;
+    }
+
+    const filePath = path.join(
+        __dirname,
+        '../uploads/articles',
+        path.basename(imageUrl)
+    );
+
+    try {
+        await fs.unlink(filePath);
+    } catch (error) {
+        if (error.code !== 'ENOENT') {
+            console.error('Failed to remove product image:', error);
+        }
+    }
+};
+
+// Delete a product image
+exports.deleteProductImage = async (request, h) => {
+    try {
+        const product = await Product.findById(request.params.id);
+
+        if (!product) {
+            return h.response({ message: 'Product not found' }).code(404);
+        }
+
+        const imageUrl = product.imageUrl;
+
+        product.imageUrl = undefined;
+        await product.save();
+
+        await removeImageFile(imageUrl);
+
+        return h.response().code(204);
+
+    } catch (error) {
+        if (error.name === 'CastError') {
+            return h.response({ message: 'Invalid product ID' }).code(400);
+        }
+
+        return h.response({
+            message: 'Failed to delete product image',
         }).code(500);
     }
 };

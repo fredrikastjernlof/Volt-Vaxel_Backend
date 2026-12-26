@@ -72,5 +72,46 @@ module.exports = (server) => {
                 },
             },
         },
+        {
+            method: 'GET',
+            path: '/uploads/articles/{filename}',
+            options: {
+                auth: false,
+            },
+            handler: {
+                directory: {
+                    path: 'uploads/articles',
+                    listing: false,
+                    index: false,
+                },
+            },
+        },
+        {
+            method: 'POST',
+            path: '/products/{id}/image',
+            handler: productsController.uploadProductImage,
+            options: {
+                auth: {
+                    scope: ['warehouse'],
+                },
+                payload: {
+                    output: 'data',
+                    parse: true,
+                    multipart: true,
+                    allow: 'multipart/form-data',
+                    maxBytes: 5 * 1024 * 1024,
+                },
+            },
+        },
+        {
+            method: 'DELETE',
+            path: '/products/{id}/image',
+            handler: productsController.deleteProductImage,
+            options: {
+                auth: {
+                    scope: ['warehouse'],
+                },
+            },
+        },
     ]);
 };
