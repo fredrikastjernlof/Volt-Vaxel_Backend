@@ -18,6 +18,14 @@ const init = async () => {
     const server = Hapi.server({
         port: process.env.PORT || 3000,
         host: process.env.HOST || 'localhost',
+        routes: {
+            cors: {
+                origin: [
+                    'http://localhost:5173',
+                    'http://localhost:4173'
+                ],
+            },
+        },
     });
 
     // Connect to MongoDB
