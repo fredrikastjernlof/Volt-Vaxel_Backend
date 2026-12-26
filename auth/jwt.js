@@ -11,7 +11,7 @@ module.exports = async (server) => {
             aud: false,
             iss: false,
             sub: false,
-            maxAgeSec: 3600, // Token expiration time (1 hour)
+            maxAgeSec: 43200, // Token expiration time (1 hour)
         },
 
         // Validate the token and check if the user exists and is active

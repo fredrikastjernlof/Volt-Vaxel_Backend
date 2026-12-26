@@ -32,7 +32,7 @@ exports.login = async (request, h) => {
                 algorithm: 'HS256',
             },
             {
-                ttlSec: 3600,
+                ttlSec: 43200,
             }
         );
 
