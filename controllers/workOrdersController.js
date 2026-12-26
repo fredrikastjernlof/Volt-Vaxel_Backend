@@ -427,6 +427,11 @@ exports.updateWorkOrderStatusById = async (request, h) => {
                 return h.response({
                     message: 'All protocol steps must be signed'
                 }).code(409);
+
+            case 'OUTSTANDING_MATERIAL_REQUESTS':
+                return h.response({
+                    message: 'All outstanding material requests must be resolved'
+                }).code(409);
         }
 
         if (error.name === 'CastError') {

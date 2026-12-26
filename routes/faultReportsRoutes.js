@@ -22,7 +22,7 @@ module.exports = (server) => {
             handler: faultReportsController.getAllFaultReports,
             options: {
                 auth: {
-                    scope: ['customer', 'planner', 'manager'],
+                    scope: ['customer', 'planner', 'manager', 'repairer'],
                 },
             },
         },
@@ -32,7 +32,7 @@ module.exports = (server) => {
             handler: faultReportsController.getFaultReportById,
             options: {
                 auth: {
-                    scope: ['customer', 'planner', 'manager'],
+                    scope: ['customer', 'planner', 'manager', 'repairer'],
                 },
             },
         },

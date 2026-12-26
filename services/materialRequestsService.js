@@ -6,50 +6,69 @@ const stockMovementsService = require('./stockMovementsService');
 
 // Create material request
 exports.createMaterialRequest = async (data, userId) => {
-    const workOrder = await WorkOrder.findById(data.workOrderId);
+    const session = await mongoose.startSession();
 
-    if (!workOrder) {
-        throw new Error('WORK_ORDER_NOT_FOUND');
+    try {
+        return await session.withTransaction(async () => {
+            const workOrder = await WorkOrder.findById(
+                data.workOrderId
+            ).session(session);
+
+            if (!workOrder) {
+                throw new Error('WORK_ORDER_NOT_FOUND');
+            }
+
+            if (!['planned', 'inProgress', 'returned'].includes(workOrder.status)) {
+                throw new Error('INVALID_WORK_ORDER_STATUS');
+            }
+
+            const isAssigned = workOrder.assignedWorkers.some(
+                worker => worker.userId.toString() === userId &&
+                    worker.isActive
+            );
+
+            if (!isAssigned) {
+                throw new Error('NO_ACTIVE_ASSIGNMENT');
+            }
+
+            const product = await Product.findById(
+                data.productId
+            ).session(session);
+
+            if (!product) {
+                throw new Error('PRODUCT_NOT_FOUND');
+            }
+
+            if (!product.isActive) {
+                throw new Error('PRODUCT_INACTIVE');
+            }
+
+            if (product.withdrawalClass === 'direct') {
+                throw new Error('DIRECT_WITHDRAWAL_REQUIRED');
+            }
+
+            const approvalStatus = product.withdrawalClass === 'approval'
+                ? 'pending'
+                : 'notRequired';
+
+            // Coordinate concurrent changes to the work order
+            await WorkOrder.updateOne(
+                { _id: workOrder._id },
+                { $set: { updatedAt: new Date() } },
+                { session }
+            );
+
+            const [materialRequest] = await MaterialRequest.create([{
+                ...data,
+                requestedBy: userId,
+                approvalStatus,
+            }], { session });
+
+            return materialRequest;
+        });
+    } finally {
+        await session.endSession();
     }
-
-    if (!['planned', 'inProgress', 'returned'].includes(workOrder.status)) {
-        throw new Error('INVALID_WORK_ORDER_STATUS');
-    }
-
-    const isAssigned = workOrder.assignedWorkers.some(
-        worker => worker.userId.toString() === userId &&
-            worker.isActive
-    );
-
-    if (!isAssigned) {
-        throw new Error('NO_ACTIVE_ASSIGNMENT');
-    }
-
-    const product = await Product.findById(data.productId);
-
-    if (!product) {
-        throw new Error('PRODUCT_NOT_FOUND');
-    }
-
-    if (!product.isActive) {
-        throw new Error('PRODUCT_INACTIVE');
-    }
-
-    if (product.withdrawalClass === 'direct') {
-        throw new Error('DIRECT_WITHDRAWAL_REQUIRED');
-    }
-
-    const approvalStatus = product.withdrawalClass === 'approval'
-        ? 'pending'
-        : 'notRequired';
-
-    const materialRequest = await MaterialRequest.create({
-        ...data,
-        requestedBy: userId,
-        approvalStatus,
-    });
-
-    return materialRequest;
 };
 
 // Approve or reject material request

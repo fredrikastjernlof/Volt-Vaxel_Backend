@@ -14,14 +14,19 @@ exports.registerStockMovement = async (data, session) => {
         throw new Error('PRODUCT_NOT_FOUND');
     }
 
-    if (!product.isActive) {
+    const allowsInactiveProduct = ['return', 'adjustment'].includes(data.type);
+
+    if (!product.isActive && !allowsInactiveProduct) {
         throw new Error('PRODUCT_INACTIVE');
     }
 
     const filter = {
         _id: productId,
-        isActive: true,
     };
+
+    if (!allowsInactiveProduct) {
+        filter.isActive = true;
+    }
 
     if (direction === 'decrease') {
         filter.quantity = { $gte: quantity };
@@ -92,6 +97,13 @@ exports.createDirectWithdrawal = async (data, userId) => {
             if (product.withdrawalClass !== 'direct') {
                 throw new Error('DIRECT_WITHDRAWAL_NOT_ALLOWED');
             }
+
+            // Coordinate concurrent changes to the work order
+            await WorkOrder.updateOne(
+                { _id: workOrder._id },
+                { $set: { updatedAt: new Date() } },
+                { session }
+            );
 
             return await exports.registerStockMovement(
                 {

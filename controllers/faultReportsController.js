@@ -1,4 +1,5 @@
 const FaultReport = require('../models/faultReportsModel');
+const WorkOrder = require('../models/workOrdersModel');
 
 // Create a new fault report
 exports.createFaultReport = async (request, h) => {
@@ -40,9 +41,21 @@ exports.getAllFaultReports = async (request, h) => {
     try {
         const { id, role } = request.auth.credentials;
 
-        const filter = role === 'customer'
-            ? { customerId: id }
-            : {};
+        const filter = {};
+
+        if (role === 'customer') {
+            filter.customerId = id;
+        }
+
+        if (role === 'repairer') {
+            const workOrders = await WorkOrder.find({
+                'assignedWorkers.userId': id,
+            }).select('faultReportId');
+
+            filter._id = {
+                $in: workOrders.map(order => order.faultReportId),
+            };
+        }
 
         const reports = await FaultReport.find(filter);
 
@@ -63,6 +76,19 @@ exports.getFaultReportById = async (request, h) => {
 
         if (role === 'customer') {
             filter.customerId = id;
+        }
+
+        if (role === 'repairer') {
+            const hasAssignment = await WorkOrder.exists({
+                faultReportId: request.params.id,
+                'assignedWorkers.userId': id,
+            });
+
+            if (!hasAssignment) {
+                return h.response({
+                    message: 'Fault report not found'
+                }).code(404);
+            }
         }
 
         const report = await FaultReport.findOne(filter);

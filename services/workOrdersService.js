@@ -3,6 +3,7 @@ const WorkOrder = require('../models/workOrdersModel');
 const FaultReport = require('../models/faultReportsModel');
 const ProtocolTemplate = require('../models/protocolTemplatesModel');
 const User = require('../models/usersModel');
+const MaterialRequest = require('../models/materialRequestsModel');
 
 // Generate work order number
 const generateOrderNumber = async (session) => {
@@ -110,8 +111,16 @@ exports.createWorkOrder = async (data, createdBy) => {
             }], { session });
 
             // Update fault report status
-            faultReport.status = 'planned';
-            await faultReport.save({ session });
+            await FaultReport.updateOne(
+                { _id: faultReport._id },
+                {
+                    $set: {
+                        status: 'planned',
+                        updatedAt: new Date(),
+                    },
+                },
+                { session }
+            );
 
             workOrder = newWorkOrder;
         });
@@ -288,15 +297,18 @@ exports.signProtocolStep = async (
         },
         {
             $set: {
-                'protocolSteps.$.status': 'completed',
-                'protocolSteps.$.comment': comment || '',
-                'protocolSteps.$.signedBy': userId,
-                'protocolSteps.$.signedAt': new Date(),
+                'protocolSteps.$[step].status': 'completed',
+                'protocolSteps.$[step].comment': comment || '',
+                'protocolSteps.$[step].signedBy': userId,
+                'protocolSteps.$[step].signedAt': new Date(),
             },
         },
         {
             returnDocument: 'after',
             runValidators: true,
+            arrayFilters: [
+                { 'step.stepNumber': stepNumber, 'step.status': 'pending' },
+            ],
         }
     );
 
@@ -364,6 +376,24 @@ exports.updateWorkOrderStatus = async (
 
                 if (!allStepsSigned) {
                     throw new Error('UNSIGNED_PROTOCOL_STEPS');
+                }
+            }
+
+            // Check for outstanding material requests
+            if (['reportedComplete', 'completed'].includes(status)) {
+                const outstandingMaterials = await MaterialRequest.exists({
+                    workOrderId: workOrder._id,
+                    $or: [
+                        { approvalStatus: 'pending' },
+                        {
+                            approvalStatus: { $in: ['approved', 'notRequired'] },
+                            deliveryStatus: { $ne: 'delivered' },
+                        },
+                    ],
+                }).session(session);
+
+                if (outstandingMaterials) {
+                    throw new Error('OUTSTANDING_MATERIAL_REQUESTS');
                 }
             }
 
