@@ -10,6 +10,7 @@ const protocolTemplatesRoutes = require('./routes/protocolTemplatesRoutes');
 const faultReportsRoutes = require('./routes/faultReportsRoutes');
 const workOrdersRoutes = require('./routes/workOrdersRoutes');
 const materialRequestsRoutes = require('./routes/materialRequestsRoutes');
+const stockMovementsRoutes = require('./routes/stockMovementsRoutes');
 
 //Initialize the server
 const init = async () => {
@@ -32,7 +33,8 @@ const init = async () => {
     faultReportsRoutes(server);
     workOrdersRoutes(server);
     materialRequestsRoutes(server);
-
+    stockMovementsRoutes(server);
+    
     server.route({
         method: 'GET',
         path: '/',

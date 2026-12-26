@@ -1,5 +1,7 @@
 const Product = require('../models/productsModel');
 const { categoryPrefixes } = require('../config/productsConstants');
+const StockMovement = require('../models/stockMovementsModel');
+const MaterialRequest = require('../models/materialRequestsModel');
 
 // Create a new product
 exports.createProduct = async (request, h) => {
@@ -154,29 +156,57 @@ exports.updateProductStatusById = async (request, h) => {
 // Delete product by ID
 exports.deleteProductById = async (request, h) => {
     try {
+        const product = await Product.findById(request.params.id);
+
+        if (!product) {
+            return h.response({
+                message: 'Product not found'
+            }).code(404);
+        }
+
+        if (product.quantity !== 0) {
+            return h.response({
+                message: 'Cannot delete a product with stock remaining'
+            }).code(409);
+        }
+
+        const hasStockMovements = await StockMovement.exists({
+            productId: product._id,
+        });
+
+        const hasMaterialRequests = await MaterialRequest.exists({
+            productId: product._id,
+        });
+
+        if (hasStockMovements || hasMaterialRequests) {
+            return h.response({
+                message: 'Cannot delete a product with existing references'
+            }).code(409);
+        }
+
         const deletedProduct = await Product.findOneAndDelete({
-            _id: request.params.id,
+            _id: product._id,
             quantity: 0,
         });
 
         if (!deletedProduct) {
-            const product = await Product.findById(request.params.id);
-
-            if (!product) {
-                return h.response({ message: 'Product not found' }).code(404);
-            }
-
             return h.response({
-                message: 'Cannot delete a product with stock remaining'
+                message: 'Product deletion conflict'
             }).code(409);
         }
 
         return h.response().code(204);
     } catch (error) {
         if (error.name === 'CastError') {
-            return h.response({ message: 'Invalid product ID' }).code(400);
+            return h.response({
+                message: 'Invalid product ID'
+            }).code(400);
         }
 
-        return h.response({ message: 'Failed to delete product' }).code(500);
+        console.error(error);
+
+        return h.response({
+            message: 'Failed to delete product'
+        }).code(500);
     }
 };

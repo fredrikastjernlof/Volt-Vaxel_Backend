@@ -174,7 +174,8 @@ exports.updateDeliveryStatusById = async (request, h) => {
         const materialRequest = await materialRequestsService
             .updateDeliveryStatus(
                 request.params.id,
-                request.payload
+                request.payload,
+                request.auth.credentials.id
             );
 
         return h.response(materialRequest).code(200);
@@ -200,10 +201,20 @@ exports.updateDeliveryStatusById = async (request, h) => {
                     message: 'Delivery status has already changed'
                 }).code(409);
 
-            case 'STOCK_WITHDRAWAL_NOT_IMPLEMENTED':
+            case 'PRODUCT_NOT_FOUND':
                 return h.response({
-                    message: 'Stock withdrawal is not implemented yet'
-                }).code(501);
+                    message: 'Product not found'
+                }).code(404);
+
+            case 'PRODUCT_INACTIVE':
+                return h.response({
+                    message: 'Product is inactive'
+                }).code(409);
+
+            case 'STOCK_UPDATE_CONFLICT':
+                return h.response({
+                    message: 'Insufficient stock or stock update conflict'
+                }).code(409);
         }
 
         if (error.name === 'CastError') {

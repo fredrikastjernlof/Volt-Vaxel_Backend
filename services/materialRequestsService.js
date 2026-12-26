@@ -1,6 +1,8 @@
+const mongoose = require('mongoose');
 const MaterialRequest = require('../models/materialRequestsModel');
 const WorkOrder = require('../models/workOrdersModel');
 const Product = require('../models/productsModel');
+const stockMovementsService = require('./stockMovementsService');
 
 // Create material request
 exports.createMaterialRequest = async (data, userId) => {
@@ -86,55 +88,77 @@ exports.updateApprovalStatus = async (requestId, approvalStatus, userId) => {
 };
 
 // Update delivery status
-exports.updateDeliveryStatus = async (requestId, data) => {
-    const materialRequest = await MaterialRequest.findById(requestId);
+exports.updateDeliveryStatus = async (requestId, data, userId) => {
+    const session = await mongoose.startSession();
 
-    if (!materialRequest) {
-        throw new Error('MATERIAL_REQUEST_NOT_FOUND');
+    try {
+        return await session.withTransaction(async () => {
+            const materialRequest = await MaterialRequest.findById(
+                requestId
+            ).session(session);
+
+            if (!materialRequest) {
+                throw new Error('MATERIAL_REQUEST_NOT_FOUND');
+            }
+
+            if (!['notRequired', 'approved'].includes(
+                materialRequest.approvalStatus
+            )) {
+                throw new Error('MATERIAL_REQUEST_NOT_APPROVED');
+            }
+
+            const allowedTransitions = {
+                received: ['backordered', 'onTheWay'],
+                backordered: ['backordered', 'onTheWay'],
+                onTheWay: ['delivered'],
+                delivered: [],
+            };
+
+            if (!allowedTransitions[materialRequest.deliveryStatus]
+                .includes(data.deliveryStatus)) {
+                throw new Error('INVALID_DELIVERY_STATUS_TRANSITION');
+            }
+
+            if (data.deliveryStatus === 'onTheWay') {
+                await stockMovementsService.registerStockMovement(
+                    {
+                        productId: materialRequest.productId,
+                        workOrderId: materialRequest.workOrderId,
+                        materialRequestId: materialRequest._id,
+                        quantity: materialRequest.quantity,
+                        type: 'withdrawal',
+                        direction: 'decrease',
+                        performedBy: userId,
+                    },
+                    session
+                );
+            }
+
+            const updatedRequest = await MaterialRequest.findOneAndUpdate(
+                {
+                    _id: requestId,
+                    deliveryStatus: materialRequest.deliveryStatus,
+                },
+                {
+                    deliveryStatus: data.deliveryStatus,
+                    estimatedDeliveryDate: data.deliveryStatus === 'backordered'
+                        ? data.estimatedDeliveryDate
+                        : null,
+                },
+                {
+                    returnDocument: 'after',
+                    runValidators: true,
+                    session,
+                }
+            );
+
+            if (!updatedRequest) {
+                throw new Error('DELIVERY_UPDATE_CONFLICT');
+            }
+
+            return updatedRequest;
+        });
+    } finally {
+        await session.endSession();
     }
-
-    if (!['notRequired', 'approved'].includes(
-        materialRequest.approvalStatus
-    )) {
-        throw new Error('MATERIAL_REQUEST_NOT_APPROVED');
-    }
-
-    const allowedTransitions = {
-        received: ['backordered', 'onTheWay'],
-        backordered: ['backordered', 'onTheWay'],
-        onTheWay: ['delivered'],
-        delivered: [],
-    };
-
-    if (!allowedTransitions[materialRequest.deliveryStatus]
-        .includes(data.deliveryStatus)) {
-        throw new Error('INVALID_DELIVERY_STATUS_TRANSITION');
-    }
-
-    if (data.deliveryStatus === 'onTheWay') {
-        throw new Error('STOCK_WITHDRAWAL_NOT_IMPLEMENTED');
-    }
-
-    const updatedRequest = await MaterialRequest.findOneAndUpdate(
-        {
-            _id: requestId,
-            deliveryStatus: materialRequest.deliveryStatus,
-        },
-        {
-            deliveryStatus: data.deliveryStatus,
-            estimatedDeliveryDate: data.deliveryStatus === 'backordered'
-                ? data.estimatedDeliveryDate
-                : null,
-        },
-        {
-            returnDocument: 'after',
-            runValidators: true,
-        }
-    );
-
-    if (!updatedRequest) {
-        throw new Error('DELIVERY_UPDATE_CONFLICT');
-    }
-
-    return updatedRequest;
 };
